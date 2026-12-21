@@ -1,7 +1,8 @@
 // Replace these sample values with the celebrant's details.
 const CONFIG = {
   name: "VEEP",
-  age: "18",
+  age: "34",
+  jerseyNumber: "30",
   message: "Have a legendary year on and off the court!",
   letter: "I hope your birthday is full of happiness, laughter, and all the things you love. You deserve a wonderful year ahead. Keep chasing your dreams, and never forget how special you are. Wishing you an amazing birthday and a fantastic year to come!",
   signature: "Mika",
@@ -249,7 +250,7 @@ function prepareShot(runId) {
   const displayName = CONFIG.name.trim();
   playerName.textContent = displayName.slice(0, 10) || "PLAYER";
   backboardName.textContent = CONFIG.signature.trim().slice(0, 10).toUpperCase() || "MIKA";
-  playerNumber.textContent = CONFIG.age.trim() || "00";
+  playerNumber.textContent = CONFIG.jerseyNumber.trim() || "00";
   player.setAttribute(
     "aria-label",
     `${displayName || "Basketball player"}. Drag to move or use the left and right arrow keys.`
@@ -361,7 +362,7 @@ function showGreeting(runId) {
   celebrant.textContent = CONFIG.name.trim();
   playerName.textContent = CONFIG.name.trim().slice(0, 10) || "PLAYER";
   backboardName.textContent = CONFIG.signature.trim().slice(0, 10).toUpperCase() || "MIKA";
-  playerNumber.textContent = CONFIG.age.trim() || "00";
+  playerNumber.textContent = CONFIG.jerseyNumber.trim() || "00";
   celebrant.classList.toggle("show", Boolean(CONFIG.name.trim()));
   age.textContent = CONFIG.age.trim();
   message.textContent = CONFIG.message.trim();
