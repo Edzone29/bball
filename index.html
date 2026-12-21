@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10151a" />
+    <meta name="description" content="Take a birthday shot and celebrate game night." />
+    <title>Birthday Game Night</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="scene" id="scene">
+      <div class="game-badge" aria-label="Birthday game, December 30">
+        <span class="game-badge__date">DEC <strong>30</strong></span>
+        <span class="game-badge__label">Birthday game</span>
+        <span class="game-badge__countdown" id="countdown"></span>
+      </div>
+
+      <section class="opening-copy" id="opening-copy" aria-label="Birthday basketball game">
+        <p class="opening-copy__eyebrow">DEC 30 · GAME NIGHT</p>
+        <h2>THE COURT<br />IS <span>YOURS.</span></h2>
+        <p>Move the player, then drag the ball to the hoop.</p>
+      </section>
+
+      <div class="court" aria-hidden="true">
+        <div class="court-line court-line--center"></div>
+        <div class="court-line court-line--key"></div>
+        <div class="court-line court-line--arc"></div>
+      </div>
+
+      <div class="balls" id="balls" aria-hidden="true"></div>
+
+      <div class="hoop" id="hoop" aria-hidden="true">
+        <div class="backboard">
+          <span class="backboard-name" id="backboard-name">MIKA</span>
+          <span class="square"></span>
+        </div>
+        <div class="rim"></div>
+        <div class="net">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <svg class="player" id="player" viewBox="0 0 220 300" role="img" tabindex="0" aria-label="Basketball player. Drag to move or use the left and right arrow keys.">
+        <defs>
+          <linearGradient id="skinGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2bc91" />
+            <stop offset="0.58" stop-color="#d89a70" />
+            <stop offset="1" stop-color="#a9694c" />
+          </linearGradient>
+          <linearGradient id="jerseyGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff923d" />
+            <stop offset="0.55" stop-color="#f56c13" />
+            <stop offset="1" stop-color="#bd4709" />
+          </linearGradient>
+          <linearGradient id="playerJerseyGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2866a8" />
+            <stop offset="1" stop-color="#0b2d56" />
+          </linearGradient>
+          <linearGradient id="shortsGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2677c9" />
+            <stop offset="1" stop-color="#124a91" />
+          </linearGradient>
+          <linearGradient id="shoeGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf8" />
+            <stop offset="1" stop-color="#c5c8cd" />
+          </linearGradient>
+          <clipPath id="veepHeadClip">
+            <path d="M82 0Q110-6 138 0Q150 4 152 22L147 36 137 40C140 53 136 67 127 76Q119 84 110 86Q101 84 93 76C84 67 80 53 83 40L73 36 68 22Q70 5 82 0Z" />
+          </clipPath>
+        </defs>
+        <g class="player-body">
+          <g class="left-leg">
+            <path class="limb" d="M97 157c2 19-1 41-8 62-4 13-24 28-42 47" />
+            <circle class="joint" cx="89" cy="219" r="12" />
+            <path class="shoe" d="M47 266 76 263q7 0 12 11v5H42q-2-6 5-13Z" />
+            <path class="shoe-detail" d="M53 270h24m-21 5h24" />
+          </g>
+          <g class="right-leg">
+            <path class="limb" d="M132 157c-1 20 1 40 7 60 4 14 26 29 43 49" />
+            <circle class="joint" cx="139" cy="217" r="12" />
+            <path class="shoe" d="m173 266-29-3q-7 0-12 11v5h46q2-6-5-13Z" />
+            <path class="shoe-detail" d="M167 270h-24m21 5h-24" />
+          </g>
+          <path class="player-neck" d="M97 68H123L124 88Q110 102 96 88Z" />
+          <path class="player-arm limb" d="M79 99C65 108 64 123 74 136" />
+          <path class="player-arm limb" d="M141 99C155 108 156 123 146 136" />
+          <path class="player-jersey" d="M82 91Q94 81 110 81Q126 81 138 91L153 106 143 120 145 177Q110 185 75 177L77 120 67 106Z" />
+          <path class="player-jersey-trim" d="M93 85Q110 106 127 85M83 103 91 166M137 103 129 166" />
+          <path class="player-forearm limb" d="M74 130C76 144 84 153 94 159" />
+          <path class="player-forearm limb" d="M146 130C144 144 136 153 126 159" />
+          <circle class="player-elbow" cx="74" cy="131" r="8" />
+          <circle class="player-elbow" cx="146" cy="131" r="8" />
+          <circle class="player-hand" cx="87" cy="160" r="9" />
+          <circle class="player-hand" cx="133" cy="160" r="9" />
+          <text class="player-name" id="player-name" x="110" y="128">VEEP</text>
+          <text class="player-number" id="player-number" x="110" y="160">18</text>
+          <image
+            class="veep-face-photo"
+            href="veep-photo.jpg"
+            x="33"
+            y="-43"
+            width="169"
+            height="169"
+            preserveAspectRatio="xMidYMin slice"
+            clip-path="url(#veepHeadClip)"
+          />
+          <path class="shorts" d="M70 176Q110 162 150 176L145 217Q135 219 122 214L110 200 98 214Q85 219 75 217Z" />
+          <path class="shorts-seam" d="M73 178Q110 166 147 178M78 184l-4 29m68-29 4 29m-36-13-12 16m12-16 12 16" />
+        </g>
+      </svg>
+
+      <svg class="aim-guide" id="aim-guide" aria-hidden="true">
+        <path class="aim-guide__path" id="aim-path" />
+        <circle class="aim-guide__target" id="aim-target" r="5" />
+      </svg>
+      <div class="shot-ball" id="shot-ball" aria-hidden="true">
+        <span></span>
+      </div>
+      <div class="shot-callout" id="shot-callout" aria-live="polite">SWISH!</div>
+      <button class="shoot-prompt" id="shoot-prompt" type="button" aria-label="Drag the ball toward the hoop to shoot">
+        <span class="shoot-prompt__icon" aria-hidden="true">↑</span>
+        <span class="shoot-prompt__copy"><strong>Take the shot</strong><small>Drag the ball to the hoop</small></span>
+      </button>
+
+      <section class="greeting" id="greeting" aria-live="polite">
+        <p class="eyebrow">The next shot is yours</p>
+        <h1 id="title">
+          <span class="happy">HAPPY</span>
+          <span class="birthday">BIRTHDAY</span>
+        </h1>
+        <p class="celebrant" id="celebrant"></p>
+        <div class="birthday-details" id="birthday-details">
+          <span class="age" id="age"></span>
+          <p class="message" id="message"></p>
+        </div>
+        <button class="letter-button" id="letter-open" type="button">
+          <span aria-hidden="true">✉</span> Open your letter
+        </button>
+      </section>
+
+      <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
+        <article class="letter-sheet">
+          <button class="letter-close" id="letter-close" type="button" aria-label="Close letter">×</button>
+          <p class="letter-eyebrow">A birthday note</p>
+          <h2 id="letter-title"></h2>
+          <p class="letter-body" id="letter-body"></p>
+          <p class="letter-signoff">With love,</p>
+          <p class="letter-signature" id="letter-signature"></p>
+        </article>
+      </dialog>
+
+      <button class="replay" id="replay" type="button" aria-label="Replay birthday shot">
+        <span aria-hidden="true">↻</span> Shoot again
+      </button>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+        Music: off
+      </button>
+      <button class="share-button" id="share-button" type="button">
+        <span aria-hidden="true">↗</span> Share
+      </button>
+      <p class="share-status" id="feedback" role="status" aria-live="polite"></p>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
